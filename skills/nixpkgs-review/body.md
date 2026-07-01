@@ -113,3 +113,9 @@ nix fmt                                    # nixfmt (RFC 166 official formatter)
 - Overridden phases that reimplement a standard builder.
 - No test, no `mainProgram`, no `updateScript` on a leaf package.
 - `with lib;` / `with pkgs;` at file scope; IFD or `--impure` requirements.
+
+## See also
+
+- **nix-package-pattern** — how to structure `package.nix` as a pure,
+  `callPackage`-injected function.
+- **new-flake** — authoring the flake that exposes the package and its checks.

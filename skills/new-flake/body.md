@@ -85,3 +85,9 @@ nix build .#default && nix run .#default
 - Non-standard output names that break `nix run`/`nix fmt` conventions.
 - `with pkgs;` / `with lib;` at file scope; giant `let` blobs over `flake-parts`.
 - Per-system logic that forgets darwin, or hardcodes a single system.
+
+## See also
+
+- **nix-package-pattern** — structure a *package* (package.nix/default.nix/
+  flake.nix) so it builds from either your channel or the pinned input.
+- **nixpkgs-review** — conventions and PR workflow when contributing to nixpkgs.

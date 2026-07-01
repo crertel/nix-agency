@@ -85,3 +85,10 @@ nix build   # flake.nix   → deps from the pinned rev in flake.lock
 Swap `writeShellScriptBin` for `{ stdenv, lib }:` + `mkDerivation` for a real
 build. The two entry points don't change at all — that invariance is the whole
 point of the layout.
+
+## See also
+
+- **new-flake** — the fuller flake skeleton (checks, formatter, devShells,
+  direnv) once the package grows beyond a single output.
+- **nixpkgs-review** — packaging conventions to follow inside `package.nix`
+  (finalAttrs, meta, dependency split) when contributing upstream.
