@@ -1,0 +1,5 @@
+description = "Scaffold a Nix package with the package.nix / default.nix / flake.nix three-file pattern. Use when starting a new package or flake, deciding file layout, or wiring callPackage dependency injection so the same package.nix builds from either the channel (default.nix) or a pinned input (flake.nix)."
+targets = ["claude", "codex", "grok"]
+
+[claude]
+kind = "skill"
