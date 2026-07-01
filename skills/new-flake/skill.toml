@@ -1,0 +1,5 @@
+description = "Author a new Nix flake with current best practices. Use when creating or scaffolding a flake.nix, setting up flake inputs/outputs, multi-system packages/devShells/checks, a formatter, or wiring direnv — and when reviewing a flake's structure."
+targets = ["claude", "codex", "grok"]
+
+[claude]
+kind = "skill"

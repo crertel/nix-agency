@@ -1,0 +1,5 @@
+description = "Review a nixpkgs package or PR against nixpkgs conventions. Use when reviewing/writing a nixpkgs derivation, checking a package init or version bump, or evaluating a nixpkgs PR for correctness, meta, dependencies, style, and tests."
+targets = ["claude", "codex", "grok"]
+
+[claude]
+kind = "skill"
