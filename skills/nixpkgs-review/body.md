@@ -4,6 +4,40 @@ Review a nixpkgs derivation (a new package, a version bump, or a PR) against
 current nixpkgs conventions. Work through the checklist; cite `file:line` for
 each finding and prefer concrete diffs over vague advice.
 
+## The PR workflow (maintainer → reviewer → merge)
+
+How a change actually flows, per "Humbly Maintaining a NixOS Package"
+(https://minor.gripe/posts/2025-11-18-humbly_maintaining_a_nix_package/):
+
+**Maintainer, before opening the PR:**
+
+```bash
+# 1. Sync your fork with upstream, branch off master
+git switch -c pkgname-1.2.3
+# 2. Let the package's own updateScript bump version + hashes
+nix-shell maintainers/scripts/update.nix --argstr package pkgname
+# 3. Build and smoke-test locally against your working tree
+nix-build -A pkgname          # or: nix-shell -p pkgname -I nixpkgs=./
+# 4. ONE squashed commit — extra commits annoy other maintainers
+git commit -m "pkgname: 1.2.2 -> 1.2.3"   # link the changelog in the body
+# 5. Push and open the PR against upstream master
+```
+
+**Reviewer:**
+
+```bash
+# Checks out the PR in a sandbox, builds it, lets you run it, and
+# posts a "built successfully on my machine" comment when done.
+nixpkgs-review pr --post-result <PR-NUMBER>
+```
+
+**Merge:** once approved, someone with a **commit bit** merges it to unstable;
+backporting to a stable release may or may not follow.
+
+**Humble etiquette:** keep it to a single commit, link the upstream release
+notes in the PR description, and respect that reviewers are spending their build
+minutes on you — make the diff trivial to verify.
+
 ## Run these first
 
 ```bash
