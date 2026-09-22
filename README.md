@@ -7,6 +7,9 @@ Each skill is authored **once** (a shared body + a little metadata) and
 **rendered per-harness** into that harness's native layout. A small `agency`
 CLI symlinks or copies the rendered files into `$HOME`.
 
+(This is obviously an LLM-assisted project.)
+
+
 ## Layout
 
 ```
